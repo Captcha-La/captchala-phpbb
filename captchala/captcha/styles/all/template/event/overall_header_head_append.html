@@ -1,0 +1,7 @@
+{# Preload the CaptchaLa loader script. The Widget renderer also emits its
+   own <script> tag inline, but pre-loading here cuts the round-trip on
+   pages that include the captcha (login / register / posting). #}
+{% if S_CAPTCHALA_PRELOAD and not INCLUDED_CAPTCHALA_LOADER %}
+	<link rel="preload" href="https://cdn.captcha-cdn.net/captchala-loader.js" as="script" crossorigin="anonymous">
+	{%- set INCLUDED_CAPTCHALA_LOADER = true -%}
+{% endif %}

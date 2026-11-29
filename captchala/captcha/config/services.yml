@@ -1,0 +1,43 @@
+services:
+    # Helper for ACP form validation (filter_var_array wrapper).
+    captchala.captcha.helper:
+        class: captchala\captcha\includes\helper
+        arguments:
+            - '@language'
+
+    # Lazy-built CaptchaLa SDK Client. Reads app_key / app_secret from board
+    # config at construction time.
+    captchala.captcha.client:
+        class: captchala\captcha\includes\client_factory
+        arguments:
+            - '@config'
+        public: true
+
+    # The captcha plugin itself. Tag `captcha.plugins` is what registers it
+    # in the ACP Spambot Countermeasures dropdown.
+    captchala.captcha.plugin:
+        class: captchala\captcha\captcha\plugins\captchala
+        arguments:
+            - '@config'
+            - '@user'
+            - '@request'
+            - '@template'
+            - '@language'
+            - '@log'
+            - '@captchala.captcha.helper'
+            - '@captchala.captcha.client'
+            - '%core.root_path%'
+            - '%core.php_ext%'
+        calls:
+            - ['set_name', ['captchala.captcha.plugin']]
+        tags:
+            - { name: captcha.plugins }
+
+    # Event listener for cleanup hooks (cron / extension uninstall etc.).
+    captchala.captcha.listener:
+        class: captchala\captcha\event\listener
+        arguments:
+            - '@config'
+            - '@language'
+        tags:
+            - { name: event.listener }

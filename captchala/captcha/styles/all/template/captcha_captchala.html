@@ -1,0 +1,24 @@
+{% if S_TYPE == 1 %}
+<div class="panel captcha-panel">
+	<div class="inner">
+	<h3 class="captcha-title">{{ lang('CONFIRMATION') }}</h3>
+	<fieldset class="fields2">
+{% endif %}
+	<dl>
+		<dt><label>{{ lang('CONFIRM_CODE') ~ lang('COLON') }}</label></dt>
+		<dd class="captchala-container">
+		{% if S_CAPTCHALA_AVAILABLE %}
+			<noscript>
+				<div class="error">{{ lang('CAPTCHALA_NOSCRIPT') }}</div>
+			</noscript>
+			<div class="captchala-widget" data-captchala-size="compact" style="max-width: 240px;">{{ CAPTCHALA_HTML|raw }}</div>
+		{% else %}
+			<div class="error">{{ lang('CAPTCHALA_NOT_AVAILABLE') }}</div>
+		{% endif %}
+		</dd>
+	</dl>
+{% if S_TYPE == 1 %}
+	</fieldset>
+	</div>
+</div>
+{% endif %}

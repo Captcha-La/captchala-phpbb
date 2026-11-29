@@ -1,0 +1,60 @@
+{
+    "name": "captchala/captcha",
+    "type": "phpbb-extension",
+    "description": "CaptchaLa CAPTCHA for phpBB, available as a Spambot Countermeasures plugin.",
+    "homepage": "https://captcha.la/",
+    "version": "1.0.1",
+    "time": "2026-11-29",
+    "keywords": [
+        "phpbb",
+        "extension",
+        "captcha",
+        "captchala",
+        "anti-spam",
+        "spambot"
+    ],
+    "license": "GPL-2.0-only",
+    "authors": [
+        {
+            "name": "CaptchaLa",
+            "email": "supply@captcha.la",
+            "homepage": "https://captcha.la/",
+            "role": "Lead Developer"
+        }
+    ],
+    "support": {
+        "email": "supply@captcha.la",
+        "issues": "https://www.phpbb.com/customise/db/extension/captchala/support"
+    },
+    "require": {
+        "php": ">=8.0.0",
+        "composer/installers": "^1.0 || ^2.0",
+        "captchala/captchala-php": "^1.2.8"
+    },
+    "autoload": {
+        "psr-4": {
+            "captchala\\captcha\\": ""
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "extra": {
+        "display-name": "CaptchaLa",
+        "soft-require": {
+            "phpbb/phpbb": ">=3.3.0,<4.0.0@dev"
+        },
+        "version-check": {
+            "host": "www.phpbb.com",
+            "directory": "/customise/db/extension/captchala",
+            "filename": "version_check",
+            "ssl": true
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "composer/installers": true
+        },
+        "optimize-autoloader": true,
+        "sort-packages": true
+    }
+}

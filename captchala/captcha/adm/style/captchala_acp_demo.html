@@ -1,0 +1,13 @@
+{% if S_CAPTCHALA_AVAILABLE %}
+	<noscript>
+		<div class="errorbox"><p>{{ lang('CAPTCHALA_NOSCRIPT') }}</p></div>
+	</noscript>
+	<dl>
+		<dt>{{ lang('CAPTCHA_PREVIEW_EXPLAIN') }}</dt>
+		<dd>
+			<div class="captchala-widget" data-captchala-size="compact" style="max-width: 240px;">{{ CAPTCHALA_HTML|raw }}</div>
+		</dd>
+	</dl>
+{% else %}
+	<div class="errorbox notice"><p>{{ lang('CAPTCHALA_NOT_AVAILABLE') }}</p></div>
+{% endif %}

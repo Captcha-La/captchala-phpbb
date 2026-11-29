@@ -1,0 +1,108 @@
+{% include 'overall_header.html' %}
+
+<a id="maincontent"></a>
+
+<h1>{{ lang('ACP_CAPTCHALA_SETTINGS') }}</h1>
+<p>{{ lang('ACP_CAPTCHALA_SETTINGS_EXPLAIN') }}</p>
+<p>{{ lang('CAPTCHA_CAPTCHALA_EXPLAIN') }}</p>
+
+{% if VALIDATION_ERRORS %}
+<div class="errorbox">
+	{% for ERROR in VALIDATION_ERRORS %}
+	<p>{{ ERROR.MESSAGE }}</p>
+	{% endfor %}
+</div>
+{% endif %}
+
+<form id="acp-captchala" method="post" action="{{ U_ACTION }}">
+	<fieldset>
+		<legend>{{ lang('GENERAL_OPTIONS') }}</legend>
+		<dl>
+			<dt>
+				<label for="captchala-app-key">{{ lang('CAPTCHALA_APP_KEY') ~ lang('COLON') }}</label>
+				<br><span>{{ lang('CAPTCHALA_APP_KEY_EXPLAIN') }}</span>
+			</dt>
+			<dd>
+				<input type="text" id="captchala-app-key" name="captchala_app_key" value="{{ CAPTCHALA_APP_KEY }}" required="required" autocomplete="off" class="medium">
+			</dd>
+		</dl>
+		<dl>
+			<dt>
+				<label for="captchala-app-secret">{{ lang('CAPTCHALA_APP_SECRET') ~ lang('COLON') }}</label>
+				<br><span>{{ lang('CAPTCHALA_APP_SECRET_EXPLAIN') }}</span>
+			</dt>
+			<dd>
+				<input type="password" id="captchala-app-secret" name="captchala_app_secret" value="{{ CAPTCHALA_APP_SECRET }}" required="required" autocomplete="off" class="medium">
+			</dd>
+		</dl>
+		{% if CAPTCHALA_PRODUCT_LIST %}
+		<dl>
+			<dt>
+				<label for="captchala-product">{{ lang('CAPTCHALA_PRODUCT') ~ lang('COLON') }}</label>
+				<br><span>{{ lang('CAPTCHALA_PRODUCT_EXPLAIN') }}</span>
+			</dt>
+			<dd>
+				<select id="captchala-product" name="captchala_product">
+					{% for ITEM in CAPTCHALA_PRODUCT_LIST %}
+					<option value="{{ ITEM.KEY }}"{% if ITEM.ENABLED %} selected{% endif %}>{{ ITEM.NAME }}</option>
+					{% endfor %}
+				</select>
+			</dd>
+		</dl>
+		{% endif %}
+		{% if CAPTCHALA_LANG_LIST %}
+		<dl>
+			<dt>
+				<label for="captchala-lang">{{ lang('CAPTCHALA_LANG') ~ lang('COLON') }}</label>
+				<br><span>{{ lang('CAPTCHALA_LANG_EXPLAIN') }}</span>
+			</dt>
+			<dd>
+				<select id="captchala-lang" name="captchala_lang">
+					{% for ITEM in CAPTCHALA_LANG_LIST %}
+					<option value="{{ ITEM.KEY }}"{% if ITEM.ENABLED %} selected{% endif %}>{{ ITEM.NAME }}</option>
+					{% endfor %}
+				</select>
+			</dd>
+		</dl>
+		{% endif %}
+		<dl>
+			<dt>
+				<label for="captchala-skip-admins">{{ lang('CAPTCHALA_SKIP_ADMINS') ~ lang('COLON') }}</label>
+				<br><span>{{ lang('CAPTCHALA_SKIP_ADMINS_EXPLAIN') }}</span>
+			</dt>
+			<dd>
+				<label><input type="radio" id="captchala-skip-admins" name="captchala_skip_admins" value="1"{% if CAPTCHALA_SKIP_ADMINS %} checked="checked"{% endif %}> {{ lang('YES') }}</label>
+				<label><input type="radio" name="captchala_skip_admins" value="0"{% if not CAPTCHALA_SKIP_ADMINS %} checked="checked"{% endif %}> {{ lang('NO') }}</label>
+			</dd>
+		</dl>
+	</fieldset>
+
+	<fieldset>
+		<legend>{{ lang('CAPTCHALA_TEST_CONNECTION') }}</legend>
+		<p class="submit-buttons">
+			<input class="button2" id="test_connection" name="test_connection" type="submit" value="{{ lang('CAPTCHALA_TEST_CONNECTION') }}">
+		</p>
+	</fieldset>
+
+	<fieldset>
+		<legend>{{ lang('PREVIEW') }}</legend>
+		{% if S_CAPTCHALA_AVAILABLE %}
+		<div class="warningbox hidden"><strong>{{ lang('WARNING') }}</strong> {{ lang('CAPTCHA_PREVIEW_MSG') }}</div>
+		{% endif %}
+
+		{% include CAPTCHA_PREVIEW %}
+	</fieldset>
+
+	<fieldset>
+		<legend>{{ lang('ACP_SUBMIT_CHANGES') }}</legend>
+		<p class="submit-buttons">
+			<input class="button1" id="submit" name="submit" type="submit" value="{{ lang('SUBMIT') }}">
+			<input class="button2" id="reset" name="reset" type="reset" value="{{ lang('RESET') }}">
+			<input name="select_captcha" type="hidden" value="{{ CAPTCHA_NAME }}">
+			<input name="configure" type="hidden" value="1">
+			{{ S_FORM_TOKEN }}
+		</p>
+	</fieldset>
+</form>
+
+{% include 'overall_footer.html' %}
